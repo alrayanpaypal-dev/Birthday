@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nida ✨</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  text-align: center;
+}
+
+/* CARD */
+.card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  background: rgba(255,255,255,0.95);
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+  width: 85%;
+  max-width: 360px;
+  z-index: 2;
+  animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+h1 {
+  color: #ff4e50;
+  font-size: 22px;
+  min-height: 30px;
+}
+
+p {
+  font-size: 15px;
+  opacity: 0;
+  animation: textFade 2s ease forwards 1.5s;
+}
+
+@keyframes textFade {
+  to { opacity: 1; }
+}
+
+button {
+  margin-top: 12px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #ff4e50;
+  color: white;
+  font-size: 14px;
+}
+
+/* FLOWERS */
+.flower {
+  position: absolute;
+  top: -50px;
+  animation: fall linear infinite;
+}
+
+.layer1 { font-size: 18px; opacity: 0.7; }
+.layer2 { font-size: 24px; opacity: 0.9; }
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* FIREWORK */
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px currentColor;
+  animation: explode 1.2s ease-out forwards;
+}
+
+@keyframes explode {
+  to {
+    transform: translate(var(--x), var(--y)) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* HEART TRAIL */
+.heart {
+  position: absolute;
+  font-size: 14px;
+  animation: floatUp 1s linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+}
+
+/* SECRET */
+#secret {
+  display: none;
+  animation: fadeIn 1s ease forwards;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="main">
+  <h1 id="typing"></h1>
+
+  <p>
+    Wishing you a calm, happy day filled with good moments and positive energy.  
+    Hope this year brings you clarity, success, and things that truly make you smile ✨
+  </p>
+
+  <button onclick="openSecret()">Secret 💌</button>
+</div>
+
+<div class="card" id="secret">
+  <h1>🌙 A Small Note</h1>
+  <p>
+    Not everything has to be loud to be meaningful.  
+    Some people just carry a quiet, good presence—  
+    and you're one of them.  
+    Stay that way ✨
+  </p>
+</div>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<script>
+// Typing
+const text = "🎂 Happy Birthday Nida 🌸";
+let i = 0;
+function typeEffect() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeEffect, 55);
+  }
+}
+typeEffect();
+
+// Flowers (2 layers)
+function createFlower(layer) {
+  const f = document.createElement("div");
+  f.classList.add("flower", layer);
+  f.innerHTML = "🌸";
+
+  f.style.left = Math.random() * 100 + "vw";
+  f.style.animationDuration = (4 + Math.random()*4) + "s";
+
+  document.body.appendChild(f);
+  setTimeout(() => f.remove(), 8000);
+}
+setInterval(() => createFlower("layer1"), 400);
+setInterval(() => createFlower("layer2"), 700);
+
+// Fireworks
+document.body.addEventListener("click", (e) => {
+  document.getElementById("music").play();
+
+  for (let i = 0; i < 35; i++) {
+    const fw = document.createElement("div");
+    fw.classList.add("firework");
+
+    const angle = Math.random() * 2 * Math.PI;
+    const distance = Math.random() * 100;
+
+    fw.style.left = e.clientX + "px";
+    fw.style.top = e.clientY + "px";
+    fw.style.color = `hsl(${Math.random()*360},100%,50%)`;
+
+    fw.style.setProperty("--x", Math.cos(angle)*distance + "px");
+    fw.style.setProperty("--y", Math.sin(angle)*distance + "px");
+
+    document.body.appendChild(fw);
+    setTimeout(() => fw.remove(), 1200);
+  }
+});
+
+// Heart trail (touch/move)
+document.body.addEventListener("touchmove", (e) => {
+  const t = e.touches[0];
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+
+  heart.style.left = t.clientX + "px";
+  heart.style.top = t.clientY + "px";
+
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 1000);
+});
+
+// Secret
+function openSecret() {
+  document.getElementById("main").style.display = "none";
+  document.getElementById("secret").style.display = "block";
+}
+</script>
+
+</body>
+</html>
